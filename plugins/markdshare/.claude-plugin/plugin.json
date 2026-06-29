@@ -1,0 +1,8 @@
+{
+  "name": "markdshare",
+  "description": "Publish markdown to MarkDShare and get a free shareable web link, right from Claude.",
+  "author": {
+    "name": "Henry Ikoh"
+  },
+  "homepage": "https://markdshare.com"
+}

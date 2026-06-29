@@ -1,19 +1,19 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "markshare",
-  "description": "Publish markdown to MarkShare from Claude — get an instant shareable link.",
+  "name": "markdshare",
+  "description": "Publish markdown to MarkDShare from Claude — get an instant shareable link.",
   "owner": {
     "name": "Henry Ikoh"
   },
   "plugins": [
     {
-      "name": "markshare",
-      "description": "Publish markdown to MarkShare and get a free shareable web link, right from Claude. Free and anonymous — no account needed.",
+      "name": "markdshare",
+      "description": "Publish markdown to MarkDShare and get a free shareable web link, right from Claude. Free and anonymous — no account needed.",
       "author": {
         "name": "Henry Ikoh"
       },
       "category": "productivity",
-      "source": "./plugins/markshare",
+      "source": "./plugins/markdshare",
       "homepage": "https://markdshare.com"
     }
   ]
