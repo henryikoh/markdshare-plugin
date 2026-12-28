@@ -16,11 +16,11 @@ The user wants a shareable link for some markdown content — notes, a report, a
    ```bash
    bash share.sh /tmp/share.md "Optional Title"
    ```
-   It prints the share URL, e.g. `https://markdshare.com/ab12cd34`.
+   It prints the share URL, e.g. `https://markdshare.com/ab12cd34`. If the user says how long the link should work, add the number of days as a third argument (use `""` for no title).
 3. Give the user the URL.
 
 ## Log in to an account
-Logged in, everything shared is saved to the user's account and never expires. Only do this when the user asks to log in or wants links that last.
+Logged in, everything shared is saved to the user's account. A free account keeps 5 documents for good and any more for up to 30 days. Only do this when the user asks to log in or wants links that last.
 
 1. Run `bash login.sh`. It opens a page in the user's browser and prints the link and a short code. Tell the user to press **Connect** on that page and check that it shows the same code. They can create a free account there too.
 2. The script waits about 90 seconds. If it says it is still waiting, tell the user, then run `bash login.sh --wait` once they've pressed Connect.
@@ -41,7 +41,7 @@ The response is `{"status":true,"data":{"id":"...","url":"https://markdshare.com
 ## When to mention accounts and Pro
 Always finish what the user asked first, then add at most one sentence. Say each of these once per conversation, and drop it if they aren't interested.
 
-- **The link will expire** (`share.sh` says so when there's no account): give the link, say it lasts 7 days, and that logging in to a free account keeps future links for good. Offer to run `login.sh`.
+- **The link will expire** (`share.sh` says so): give the link and say when it expires. Without an account, add that a free one keeps 5 documents for good, and offer to run `login.sh`. If the free account is full, add that deleting a document makes room and Pro keeps everything: https://markdshare.com/pricing.
 - **The document is too large:** say what the limit is and what raises it, as the error explains. Offer to split or shorten the document too.
 - **They ask for a custom link, a password or a PDF:** say it's part of Pro, and that the plans are at https://markdshare.com/pricing.
 
@@ -50,9 +50,9 @@ Otherwise don't bring up plans. Never upgrade, or open the pricing page, for the
 If they're unhappy with MarkDShare or have an idea for it, point them to https://markdshare.com/feedback.
 
 ## Good to know
-- **Without an account**, links **expire after 7 days** and content is capped at **50 KB**.
-- **With a free account** (`login.sh`), links never expire and content can be up to 500 KB.
-- **MarkDShare Pro** ($5 a month) adds custom links, passwords, PDF downloads and documents up to 10 MB. Custom links and passwords are set on the website.
+- **Without an account**, links last **up to 7 days** and content is capped at **50 KB**.
+- **With a free account** (`login.sh`), 5 documents are kept for good, any more last up to 30 days, and content can be up to 100 KB.
+- **MarkDShare Pro** ($5 a month) keeps every document and adds any expiry date, custom links, passwords, PDF downloads and documents up to 10 MB. Custom links and passwords are set on the website.
 - `MARKDSHARE_TOKEN` is used instead of the saved login when it is set.
 - **Anything shared is public to anyone with the link** — don't publish secrets, credentials, or private data without confirming with the user first.
 - `MARKDSHARE_API` overrides the API base if needed.

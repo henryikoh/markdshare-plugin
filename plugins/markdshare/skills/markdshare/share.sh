@@ -1,15 +1,22 @@
 #!/usr/bin/env bash
 # Publish a markdown file to MarkDShare and print the shareable URL.
 #
-#   share.sh <markdown-file> [title]
+#   share.sh <markdown-file> [title] [days]
+#
+# days is how long the link should work, or 0 to keep it for good. Without it,
+# the account's plan decides.
 #
 # Uses the account connected with login.sh, or MARKDSHARE_TOKEN if it is set.
-# With neither, the document is shared without an account and expires in 7 days.
+# With neither, the document is shared without an account, for up to 7 days.
 set -euo pipefail
 
-file="${1:?usage: share.sh <markdown-file> [title]}"
+file="${1:?usage: share.sh <markdown-file> [title] [days]}"
 title="${2:-}"
+days="${3:-}"
 api="${MARKDSHARE_API:-https://api.markdshare.com}"
+case "$days" in
+  *[!0-9]*) echo "The days must be a whole number, like 7." >&2; exit 1 ;;
+esac
 token_file="${XDG_CONFIG_HOME:-$HOME/.config}/markdshare/token"
 
 token="${MARKDSHARE_TOKEN:-}"
@@ -21,13 +28,15 @@ fi
 # is escaped correctly.
 body_file=$(mktemp)
 trap 'rm -f "$body_file"' EXIT
-python3 - "$file" "$title" > "$body_file" <<'PY'
+python3 - "$file" "$title" "$days" > "$body_file" <<'PY'
 import json, sys
 content = open(sys.argv[1], encoding="utf-8").read()
 title = sys.argv[2] if len(sys.argv) > 2 else ""
 doc = {"content": content}
 if title:
     doc["title"] = title
+if len(sys.argv) > 3 and sys.argv[3]:
+    doc["expires_in_days"] = int(sys.argv[3])
 print(json.dumps(doc))
 PY
 
@@ -48,7 +57,12 @@ except ValueError:
     sys.exit("MarkDShare error: no answer from the server. Try again shortly.")
 if d.get("status"):
     print(d["data"]["url"])
-    if os.environ.get("MARKDSHARE_ANON"):
-        print("Note: shared without an account, so this link expires in 7 days.", file=sys.stderr)
+    if d["data"].get("expires_at"):
+        why = ""
+        if os.environ.get("MARKDSHARE_ANON"):
+            why = " (shared without an account)"
+        elif d["data"].get("expires_by_plan"):
+            why = " because this free account already keeps as many documents as it can"
+        print("Note: this link expires on " + d["data"]["expires_at"][:10] + why + ".", file=sys.stderr)
 else:
     sys.exit("MarkDShare error: " + d.get("message", "unknown"))'

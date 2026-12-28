@@ -19,7 +19,7 @@ Then just ask Claude:
 Claude posts your markdown to MarkDShare's API and hands back a link like `https://markdshare.com/ab12cd34`.
 
 - **Works without an account.** Those links **expire after 7 days** and content is capped at **50 KB**.
-- **Log in for links that last.** Say "log in to MarkDShare", then press Connect in your browser. Everything you share is saved to your free account and never expires.
+- **Log in for links that last.** Say "log in to MarkDShare", then press Connect in your browser. What you share is saved to your free account, which keeps 5 documents for good and any more for up to 30 days.
 - Say "log out of MarkDShare" to disconnect, or remove Claude in your [account settings](https://markdshare.com/dashboard/settings).
 - Anything shared is **public to anyone with the link** — don't publish secrets.
 
