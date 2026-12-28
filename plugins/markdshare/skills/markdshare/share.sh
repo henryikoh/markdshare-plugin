@@ -40,13 +40,15 @@ fi
 printf '%s\n' "$auth" | curl -sS -m 60 -K - -X POST "$api/api/docs" \
   -H "Content-Type: application/json" \
   --data-binary "@$body_file" \
-| python3 -c '
-import json, sys
+| MARKDSHARE_ANON="$([ -n "$token" ] || echo 1)" python3 -c '
+import json, os, sys
 try:
     d = json.load(sys.stdin)
 except ValueError:
     sys.exit("MarkDShare error: no answer from the server. Try again shortly.")
 if d.get("status"):
     print(d["data"]["url"])
+    if os.environ.get("MARKDSHARE_ANON"):
+        print("Note: shared without an account, so this link expires in 7 days.", file=sys.stderr)
 else:
     sys.exit("MarkDShare error: " + d.get("message", "unknown"))'

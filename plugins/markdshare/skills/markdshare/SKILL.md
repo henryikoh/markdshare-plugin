@@ -38,10 +38,21 @@ curl -fsS -X POST https://api.markdshare.com/api/docs \
 ```
 The response is `{"status":true,"data":{"id":"...","url":"https://markdshare.com/..."}}` — give the user `data.url`. (Build the JSON programmatically so the markdown is escaped correctly.)
 
+## When to mention accounts and Pro
+Always finish what the user asked first, then add at most one sentence. Say each of these once per conversation, and drop it if they aren't interested.
+
+- **The link will expire** (`share.sh` says so when there's no account): give the link, say it lasts 7 days, and that logging in to a free account keeps future links for good. Offer to run `login.sh`.
+- **The document is too large:** say what the limit is and what raises it, as the error explains. Offer to split or shorten the document too.
+- **They ask for a custom link, a password or a PDF:** say it's part of Pro, and that the plans are at https://markdshare.com/pricing.
+
+Otherwise don't bring up plans. Never upgrade, or open the pricing page, for them.
+
+If they're unhappy with MarkDShare or have an idea for it, point them to https://markdshare.com/feedback.
+
 ## Good to know
 - **Without an account**, links **expire after 7 days** and content is capped at **50 KB**.
 - **With a free account** (`login.sh`), links never expire and content can be up to 500 KB.
-- **Custom links and passwords** are part of MarkDShare Pro, and are set on the website.
+- **MarkDShare Pro** ($5 a month) adds custom links, passwords, PDF downloads and documents up to 10 MB. Custom links and passwords are set on the website.
 - `MARKDSHARE_TOKEN` is used instead of the saved login when it is set.
 - **Anything shared is public to anyone with the link** — don't publish secrets, credentials, or private data without confirming with the user first.
 - `MARKDSHARE_API` overrides the API base if needed.
