@@ -1,6 +1,6 @@
 ---
 name: markdshare
-description: Publish markdown to MarkDShare (markdshare.com) and get a free, shareable web link. Use when the user wants to share, publish, or get a public link for markdown — notes, a doc, a report, a README, a summary, or anything you just generated. Triggers like "generate a shareable markdown link", "share a link with markdshare", "create a link with markdshare", "share this on MarkDShare", "give me a link for this markdown", "publish these notes".
+description: Publish markdown to MarkDShare (markdshare.com) and get a free, shareable web link. Use when the user wants to share, publish, or get a public link for markdown — notes, a doc, a report, a README, a summary, or anything you just generated. Triggers like "generate a shareable markdown link", "share a link with markdshare", "create a link with markdshare", "share this on MarkDShare", "give me a link for this markdown", "publish these notes". Also use to connect or disconnect the user's MarkDShare account: "log in to MarkDShare", "connect my MarkDShare account", "log out of MarkDShare".
 ---
 
 # MarkDShare — publish markdown, get a link
@@ -19,6 +19,17 @@ The user wants a shareable link for some markdown content — notes, a report, a
    It prints the share URL, e.g. `https://markdshare.com/ab12cd34`.
 3. Give the user the URL.
 
+## Log in to an account
+Logged in, everything shared is saved to the user's account and never expires. Only do this when the user asks to log in or wants links that last.
+
+1. Run `bash login.sh`. It opens a page in the user's browser and prints the link and a short code. Tell the user to press **Connect** on that page and check that it shows the same code. They can create a free account there too.
+2. The script waits about 90 seconds. If it says it is still waiting, tell the user, then run `bash login.sh --wait` once they've pressed Connect.
+3. `bash login.sh --status` shows which account is connected. `bash login.sh --logout` disconnects it.
+
+The login is kept in `~/.config/markdshare/token`. Never print, read out or share that file, and never ask the user for their MarkDShare password.
+
+If `share.sh` says the login no longer works, offer to log in again. Don't quietly share without an account instead.
+
 **No script? Call the API directly:**
 ```bash
 curl -fsS -X POST https://api.markdshare.com/api/docs \
@@ -28,7 +39,9 @@ curl -fsS -X POST https://api.markdshare.com/api/docs \
 The response is `{"status":true,"data":{"id":"...","url":"https://markdshare.com/..."}}` — give the user `data.url`. (Build the JSON programmatically so the markdown is escaped correctly.)
 
 ## Good to know
-- **Free + anonymous** — no login. Free links **expire after 7 days** and content is capped at **50 KB**.
-- For **permanent links, custom slugs, or password protection**, the user upgrades to **MarkDShare Pro** (https://markdshare.com); then set `MARKDSHARE_TOKEN` (a Bearer token) and the script will use it.
+- **Without an account**, links **expire after 7 days** and content is capped at **50 KB**.
+- **With a free account** (`login.sh`), links never expire and content can be up to 500 KB.
+- **Custom links and passwords** are part of MarkDShare Pro, and are set on the website.
+- `MARKDSHARE_TOKEN` is used instead of the saved login when it is set.
 - **Anything shared is public to anyone with the link** — don't publish secrets, credentials, or private data without confirming with the user first.
 - `MARKDSHARE_API` overrides the API base if needed.
